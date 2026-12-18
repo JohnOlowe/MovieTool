@@ -35,9 +35,18 @@ if not exist "%JAR%" (
     )
 )
 
-rem No arguments: launch the window without keeping a console open.
+rem No arguments: launch the window WITHOUT a console attached.
+rem javaw.exe is the windowless JVM launcher; only a brief flash of this
+rem batch window remains, and movietool-gui.vbs avoids even that.
+set "JAVAW="
+if defined JAVA_HOME if exist "%JAVA_HOME%\bin\javaw.exe" set "JAVAW=%JAVA_HOME%\bin\javaw.exe"
+if not defined JAVAW for %%i in ("%JAVA%") do if exist "%%~dpijavaw.exe" set "JAVAW=%%~dpijavaw.exe"
+if not defined JAVAW (
+    where javaw >nul 2>nul && set "JAVAW=javaw"
+)
+if not defined JAVAW set "JAVAW=%JAVA%"
 if "%~1"=="" (
-    start "" "%JAVA%" -Dsun.java2d.d3d=false -Dsun.java2d.noddraw=true -Dfile.encoding=UTF-8 -jar "%JAR%"
+    start "" "%JAVAW%" -Dsun.java2d.d3d=false -Dsun.java2d.noddraw=true -Dfile.encoding=UTF-8 -jar "%JAR%"
     endlocal
     exit /b 0
 )

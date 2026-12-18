@@ -49,7 +49,8 @@ have it). A pre-built `movietool.jar` ships in this repository.
 
 ### Windows
 
-- Double-click `movietool.bat` — the graphical interface opens.
+- Double-click `movietool-gui.vbs` — the graphical interface opens with **no console window at all** (not even a flash).
+- `movietool.bat` (double-click) also opens the GUI console-free via `javaw` — only a brief batch-file flash while starting.
 - Command line:
   ```bat
   movietool.bat help

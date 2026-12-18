@@ -242,6 +242,11 @@ final class HelpBook {
                 + "panes needs a current Java runtime (Java 11 or newer, e.g. Eclipse Temurin). "
                 + "On old Java 8 runtimes use the scroll bar on the right; the mouse wheel always "
                 + "works.</li>");
+        sb.append("<li><b>Console-free launching:</b> double-click "
+                + "<font face=\"monospace\">movietool-gui.vbs</font> for a launch with no command "
+                + "window at all, or use <font face=\"monospace\">movietool.bat</font> (it starts the "
+                + "window via javaw now; only a brief flash while starting). The command line "
+                + "(<font face=\"monospace\">movietool.bat help</font>) of course keeps its console.</li>");
         sb.append("</ul>");
     }
 }
